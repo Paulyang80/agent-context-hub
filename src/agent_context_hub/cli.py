@@ -87,7 +87,11 @@ def build(root: RootOption = None) -> None:
     if not rendered:
         typer.secho("No targets enabled in ach.yaml — nothing to build.", fg=typer.colors.YELLOW)
         raise typer.Exit()
-    written = write_outputs(rendered, root_dir)
+    try:
+        written = write_outputs(rendered, root_dir)
+    except ValueError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
     for path in written:
         typer.secho(f"Wrote {path.relative_to(root_dir)}", fg=typer.colors.GREEN)
 

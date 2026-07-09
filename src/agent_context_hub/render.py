@@ -66,11 +66,25 @@ def render_all(config: AchConfig, root: Path) -> dict[str, str]:
     }
 
 
+def _output_path(root: Path, rel_path: str) -> Path:
+    """Resolve *rel_path* under *root*, refusing anything that escapes it.
+
+    Config validation already rejects absolute and `..` paths; this guards
+    the filesystem boundary itself (e.g. a symlinked subdirectory pointing
+    outside the project).
+    """
+    root_resolved = root.resolve()
+    path = root_resolved / rel_path
+    if not path.resolve().is_relative_to(root_resolved):
+        raise ValueError(f"output path escapes the project root: {rel_path!r}")
+    return path
+
+
 def write_outputs(rendered: dict[str, str], root: Path) -> list[Path]:
     """Write rendered files under *root*, creating parent directories."""
     written = []
     for rel_path, content in rendered.items():
-        path = root / rel_path
+        path = _output_path(root, rel_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
         written.append(path)

@@ -7,7 +7,7 @@ deterministic: same config in, same Markdown out.
 
 from __future__ import annotations
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import yaml
 from pydantic import BaseModel, Field, field_validator
@@ -37,6 +37,20 @@ class ProjectInfo(BaseModel):
 class TargetConfig(BaseModel):
     output: str
     enabled: bool = True
+
+    @field_validator("output")
+    @classmethod
+    def _output_stays_inside_project(cls, value: str) -> str:
+        # Generated files must land inside the project root: reject absolute
+        # paths (POSIX and Windows forms) and any path that traverses upward.
+        if not value.strip():
+            raise ValueError("output path must not be empty")
+        if PurePosixPath(value).is_absolute() or PureWindowsPath(value).is_absolute():
+            raise ValueError(f"output path must be relative to the project root: {value!r}")
+        parts = PurePosixPath(value.replace("\\", "/")).parts
+        if ".." in parts:
+            raise ValueError(f"output path must not contain '..': {value!r}")
+        return value
 
 
 class AchConfig(BaseModel):
