@@ -1,0 +1,18 @@
+{% import "_sections.md.j2" as s %}
+{{ notice }}
+# Agent instructions — {{ project.name }}
+
+{% if project.description %}
+{{ project.description }}
+
+{% endif %}
+{% if project.language %}
+Primary language: {{ project.language }}.
+
+{% endif %}
+{{ s.goals(cfg) }}
+{{ s.constraints(cfg) }}
+{{ s.architecture(cfg) }}
+{{ s.conventions(cfg) }}
+{{ s.commands(cfg) }}
+{{ s.current_focus(cfg) }}

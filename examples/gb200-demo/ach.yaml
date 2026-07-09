@@ -1,0 +1,50 @@
+version: 1
+
+project:
+  name: "GB200 Rack Telemetry Demo"
+  description: >-
+    A demo dashboard that ingests synthetic GB200 NVL72 rack telemetry
+    (power draw, coolant temperature, NVLink utilization) and renders live
+    charts for capacity-planning discussions.
+  language: "Python"
+  repository: "https://github.com/example/gb200-demo"
+
+goals:
+  - "Simulate realistic telemetry for one NVL72 rack (72 GPUs, 18 compute trays)"
+  - "Serve a local dashboard with per-tray power and thermal charts"
+  - "Export capacity-planning summaries as CSV"
+
+constraints:
+  - "Synthetic data only — never connect to real BMC or Redfish endpoints"
+  - "Must run fully offline on a laptop"
+  - "No secrets or credentials anywhere in the repo"
+
+architecture: |-
+  Three small modules:
+  - `simulator/` generates telemetry ticks on a fixed seed (deterministic runs)
+  - `store/` keeps a rolling window in SQLite
+  - `dashboard/` is a FastAPI app with server-rendered charts
+
+conventions:
+  - "Type hints on all public functions"
+  - "One module per concern; no cross-imports between simulator and dashboard"
+  - "Tests mirror the source layout under tests/"
+
+commands:
+  test: "pytest"
+  lint: "ruff check ."
+  run: "uvicorn dashboard.app:app --reload"
+
+current_focus: >-
+  Getting the coolant-temperature simulation to track power draw with a
+  realistic lag before wiring it into the dashboard.
+
+targets:
+  claude:
+    output: CLAUDE.md
+  codex:
+    output: AGENTS.md
+  chatgpt:
+    output: briefs/chatgpt-brief.md
+  antigravity:
+    output: briefs/antigravity-context.md

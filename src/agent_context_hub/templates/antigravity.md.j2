@@ -1,0 +1,25 @@
+{% import "_sections.md.j2" as s %}
+{{ notice }}
+# Workspace context — {{ project.name }}
+
+{% if project.description %}
+{{ project.description }}
+
+{% endif %}
+{% if project.language %}
+Primary language: {{ project.language }}.
+
+{% endif %}
+{% if project.repository %}
+Repository: {{ project.repository }}
+{% endif %}
+{{ s.goals(cfg) }}
+{{ s.constraints(cfg) }}
+{{ s.architecture(cfg) }}
+{{ s.conventions(cfg) }}
+{{ s.commands(cfg) }}
+{{ s.current_focus(cfg) }}
+## Agent guidance
+
+Plan before large edits, keep diffs reviewable, and verify changes with the
+commands listed above before declaring work done.

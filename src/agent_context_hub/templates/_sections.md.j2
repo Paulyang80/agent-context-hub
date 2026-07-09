@@ -1,0 +1,60 @@
+{% macro goals(cfg) %}
+{% if cfg.goals %}
+
+## Goals
+
+{% for goal in cfg.goals %}
+- {{ goal }}
+{% endfor %}
+{% endif %}
+{% endmacro %}
+{% macro constraints(cfg) %}
+{% if cfg.constraints %}
+
+## Constraints
+
+These are hard rules. Do not violate them:
+
+{% for rule in cfg.constraints %}
+- {{ rule }}
+{% endfor %}
+{% endif %}
+{% endmacro %}
+{% macro architecture(cfg) %}
+{% if cfg.architecture %}
+
+## Architecture
+
+{{ cfg.architecture }}
+{% endif %}
+{% endmacro %}
+{% macro conventions(cfg) %}
+{% if cfg.conventions %}
+
+## Conventions
+
+{% for item in cfg.conventions %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+{% endmacro %}
+{% macro commands(cfg) %}
+{% if cfg.commands %}
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+{% for task, command in cfg.commands.items() %}
+| {{ task }} | `{{ command }}` |
+{% endfor %}
+{% endif %}
+{% endmacro %}
+{% macro current_focus(cfg) %}
+{% if cfg.current_focus %}
+
+## Current focus
+
+{{ cfg.current_focus }}
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,16 @@
+{# Minimal override example. To use it for your project:
+     mkdir -p .ach/templates && cp claude-minimal.md.j2 .ach/templates/claude.md.j2 #}
+{{ notice }}
+# {{ project.name }}
+
+{{ project.description }}
+
+{% if cfg.constraints %}
+Rules:
+{% for rule in cfg.constraints %}
+- {{ rule }}
+{% endfor %}
+{% endif %}
+{% if cfg.current_focus %}
+Right now we are working on: {{ cfg.current_focus }}
+{% endif %}

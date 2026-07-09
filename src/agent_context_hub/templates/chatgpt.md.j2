@@ -1,0 +1,31 @@
+{% import "_sections.md.j2" as s %}
+{{ notice }}
+# Project brief: {{ project.name }}
+
+Copy-paste this brief into a ChatGPT conversation to give it full project
+context. ChatGPT cannot see the repository, so everything it needs is inline.
+
+## About the project
+
+{% if project.description %}
+{{ project.description }}
+
+{% endif %}
+{% if project.language %}
+Primary language: {{ project.language }}.
+
+{% endif %}
+{% if project.repository %}
+Repository: {{ project.repository }}
+{% endif %}
+{{ s.goals(cfg) }}
+{{ s.constraints(cfg) }}
+{{ s.architecture(cfg) }}
+{{ s.conventions(cfg) }}
+{{ s.commands(cfg) }}
+{{ s.current_focus(cfg) }}
+## How to help
+
+You are assisting with this project from outside the repository. Give
+concrete, copy-pasteable suggestions, respect the constraints above, and
+ask for the relevant file contents when you need them.
